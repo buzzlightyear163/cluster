@@ -10,11 +10,11 @@ const wash = c => src(c) ? `<span class="wash" aria-hidden="true"><img src="${sr
 const ARROW = { up: "M2 8.5 6 3l4 5.5", down: "M2 3.5 6 9l4-5.5", flat: "M1.5 6h9" }, WORD = { up: "Heating up", down: "Cooling", flat: "Steady" };
 const trend = t => `<span class="t ${t.trend}"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ARROW[t.trend]}"/></svg>${WORD[t.trend]}</span>`;
 const pair = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-let D = null, pick = null, filter = "all";
+let D = null, pick = null, chosen = false, filter = "all";
 const map = ClusterMap($("#map"), id => choose(id));
 
 function side() {
-  const t = D.themes.find(t => t.id === pick) || D.themes[0], o = t.coins[0]; pick = t.id; map.pick(pick);
+  const t = (chosen && D.themes.find(t => t.id === pick)) || D.themes[0], o = t.coins[0]; pick = t.id; map.pick(pick);
   $("#side").innerHTML = `${wash(o)}<div class="sb"><div class="who">${av(o)}<div><h2>${esc(t.label)}</h2>${trend(t)}</div></div>
   <dl class="big">${pair("Theme volume, 1h", usd(t.v1h))}${pair("Theme volume, 24h", usd(t.v24h))}${pair(t.sure ? "Original’s market cap" : "Likely original’s cap", usd(o.mcap))}${pair("Original’s holders", num(o.holders))}</dl>
   <a class="buy" href="${buy(o)}" target="_blank" rel="noopener">Buy the ${t.sure ? "original" : "likely original"}</a>
@@ -28,7 +28,7 @@ function grid() {
     return `<button class="card" data-id="${esc(t.id)}">${wash(o)}<span class="ct">${av(o)}<span><h3>${esc(t.label)}</h3>${trend(t)}</span></span><dl class="cv">${pair("Volume, 1h", usd(t.v1h))}${pair("Volume, 24h", usd(t.v24h))}${pair(t.sure ? "Original" : "Likely original", usd(o.mcap))}</dl><span class="mini">${k.map(av).join("")}<small${k.length ? "" : ' style="margin:0"'}>${rest} ${rest === 1 ? "copy" : "copies"}${t.new1h ? `, ${Math.min(rest, t.new1h)} new this hour` : ""}</small></span></button>`; }).join("") || `<p class="none">No theme matches. Try a coin name or paste a CA.</p>`;
   if (q && l.length) choose(l[0].id, true);
 }
-function choose(id, quiet) { pick = id; side(); if (!quiet && innerWidth <= 820) $("#side").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+function choose(id, quiet) { pick = id; chosen = true; side(); if (!quiet && innerWidth <= 820) $("#side").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
 function paint() {
   const T = D.themes, s = f => T.reduce((n, t) => n + f(t), 0);
   [T.length, num(s(t => t.count)), num(s(t => t.new1h)), usd(s(t => t.v1h))].forEach((v, i) => $$("#stats dd")[i].textContent = v);
