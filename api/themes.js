@@ -1,17 +1,13 @@
-import { collect } from "../lib/collect.js";
-import { group } from "../lib/group.js";
-const F = ["mint", "name", "sym", "icon", "x", "web", "pad", "created", "migrated", "curve", "holders", "mcap", "v1h", "v24h"];
-const slim = c => Object.fromEntries(F.map(k => [k, typeof c[k] === "number" && k !== "curve" ? Math.round(c[k]) : c[k]]));
-export const pack = d => ({ at: d.at, scanned: d.coins.length, themes: group(d.coins, d.at).slice(0, 48).map(t => ({ ...t, coins: t.coins.slice(0, 60).map(slim) })) });
-let last = null;
+import { read } from "../lib/store.js";
+import { refresh } from "../lib/refresh.js";
+// All themes, or one theme with its history when ?id= is given.
 export default async (req, res) => {
-  try {
-    const d = await collect();
-    if (d.coins.length) { const p = pack(d); if (p.themes.length) last = p; }
-    if (d.log.length) console.warn(d.log.slice(0, 12).join("\n"));
-  } catch (e) { console.error(e); }
-  if (!last) { res.setHeader("Cache-Control", "no-store"); return res.status(503).json({ error: "The sources are not answering" }); }
-  // Every visitor gets the cached answer at once while the next one is worked out.
-  res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=86400");
-  res.json(last);
+  const id = typeof req.query.id === "string" ? req.query.id.slice(0, 80) : "";
+  let d = await read("themes.json");
+  if (!d && !id) d = (await refresh().catch(e => { console.error(e); return {}; })).data;
+  if (!d) { res.setHeader("Cache-Control", "no-store"); return res.status(503).json({ error: "The sources are not answering" }); }
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=15, stale-while-revalidate=60");
+  if (!id) return res.json(d);
+  const theme = d.themes.find(t => t.id === id), h = theme && await read("history.json");
+  res.json({ at: d.at, theme: theme || null, history: h?.[id] || [] });
 };

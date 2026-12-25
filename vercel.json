@@ -2,18 +2,13 @@
  "cleanUrls": true,
  "functions": {
   "api/*.js": {
-   "maxDuration": 30
+   "maxDuration": 60
   }
  },
- "headers": [
+ "crons": [
   {
-   "source": "/seed.json",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "public, max-age=300"
-    }
-   ]
+   "path": "/api/refresh",
+   "schedule": "* * * * *"
   }
  ]
 }
