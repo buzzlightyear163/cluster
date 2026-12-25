@@ -1,1 +1,19 @@
-{"cleanUrls":true,"functions":{"api/*.js":{"maxDuration":30}}}
+{
+ "cleanUrls": true,
+ "functions": {
+  "api/*.js": {
+   "maxDuration": 30
+  }
+ },
+ "headers": [
+  {
+   "source": "/seed.json",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=300"
+    }
+   ]
+  }
+ ]
+}
