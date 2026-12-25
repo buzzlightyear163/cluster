@@ -15,7 +15,7 @@
   <canvas id="map" role="img" aria-label="Map of today’s themes. Every cluster is one theme with the original coin in the middle and its copies around it. The same themes are listed below."></canvas>
   <header class="head">
     <a class="logo" href="/" aria-label="CLUSTER home"><svg><use href="#mark"/></svg><b>CLUSTER</b></a>
-    <nav><a href="#top">Map</a><a href="#all">Themes</a></nav>
+    <nav><a href="#top">Map</a><a href="#all">Themes</a><a href="#how">How it works</a></nav>
     <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Theme, coin or CA" autocomplete="off" aria-label="Search themes, coins or a contract address"></label>
     <div class="live" role="status"><i></i><span id="live">Loading</span></div>
   </header>
@@ -27,7 +27,15 @@
 <main id="all">
   <div class="bar"><h2>Today’s themes</h2><div class="seg" role="group" aria-label="Filter"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="up">Heating up</button><button aria-pressed="false" data-f="down">Cooling</button></div></div>
   <section class="grid" id="grid"></section>
+  <section class="how" id="how"><h2>How a theme is found</h2>
+    <div><h3>Same name, same ticker, same picture</h3><p>Every minute CLUSTER reads new coins from pump.fun, LetsBonk, Bags, Raydium LaunchLab and Meteora. Three or more that share a name, ticker, word or picture become a theme.</p></div>
+    <div><h3>One of them is the original</h3><p>The original is picked on holders, launch time, volume, and whether it has its own site and X. If the call is close, it says “Likely original”.</p></div>
+    <div><h3>Hot or cold</h3><p>Volume this hour is set against the average hour of the last six. Orange means the theme is trading faster than usual, blue means slower.</p></div>
+  </section>
 </main>
+<footer><div><b>$CLUSTER</b><p>Every meta, one terminal.</p></div><div id="token"></div><small>Grouping is automatic and can be wrong. Prices come from Jupiter and DexScreener. Not financial advice.</small></footer>
+<script src="/config.js"></script>
+<script src="/ui.js"></script>
 <script src="/map.js"></script>
 <script src="/app.js"></script>
 </body>

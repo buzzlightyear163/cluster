@@ -1,0 +1,18 @@
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const usd = n => n == null ? "–" : n >= 1e6 ? "$" + (n / 1e6).toFixed(n >= 1e8 ? 0 : 2) + "M" : n >= 1e3 ? "$" + (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + "K" : "$" + Math.round(n);
+const num = n => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+const age = t => { const m = (Date.now() - t) / 6e4; return m < 1 ? "now" : m < 60 ? Math.round(m) + "m" : m < 2880 ? Math.round(m / 60) + "h" : Math.round(m / 1440) + "d"; };
+const buy = c => "https://jup.ag/swap?sell=So11111111111111111111111111111111111111112&buy=" + encodeURIComponent(c.mint);
+const web = u => /^https?:\/\//.test(u || "") ? esc(u) : "";
+const src = c => /^https:\/\//.test(c.icon || "") ? esc(c.icon) : "";
+const ini = c => [...c.sym.replace(/[^\p{L}\p{N}]/gu, "")].slice(0, 2).join("").toUpperCase();
+const av = c => `<span class="av">${src(c) ? `<img src="${src(c)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('${esc(ini(c))}')">` : esc(ini(c))}</span>`;
+const wash = c => src(c) ? `<span class="wash" aria-hidden="true"><img src="${src(c)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>` : "";
+const ARROW = { up: "M2 8.5 6 3l4 5.5", down: "M2 3.5 6 9l4-5.5", flat: "M1.5 6h9" }, WORD = { up: "Heating up", down: "Cooling", flat: "Steady" };
+const trend = t => `<span class="t ${t.trend}"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ARROW[t.trend]}"/></svg>${WORD[t.trend]}</span>`;
+const pair = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+const copies = n => `${n} ${n === 1 ? "copy" : "copies"}`, short = m => m.slice(0, 4) + "…" + m.slice(-4), themeUrl = t => "/theme?id=" + encodeURIComponent(t.id);
+const live = at => { const s = Math.max(0, Math.round((Date.now() - at) / 1e3)); $("#live").textContent = s < 90 ? s + "s ago" : age(at) + " ago"; $(".live").classList.toggle("off", s > 600); };
+document.addEventListener("click", async e => { const b = e.target.closest("[data-copy]"); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; } const o = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = o, 1400); });
+(() => { const c = window.CLUSTER || {}, f = $("#token"); if (!f) return; if (/^\w+$/.test(c.x || "")) f.insertAdjacentHTML("beforeend", `<a class="ghost" href="https://x.com/${c.x}" target="_blank" rel="noopener">@${c.x}</a>`); if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(c.ca || "")) f.insertAdjacentHTML("afterbegin", `<a class="buy" href="${buy({ mint: c.ca })}" target="_blank" rel="noopener">Buy $CLUSTER</a><button class="ghost" data-copy="${c.ca}">Copy CA ${short(c.ca)}</button>`); })();
