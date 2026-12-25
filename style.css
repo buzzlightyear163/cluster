@@ -14,7 +14,7 @@ dt{font-size:13px;color:var(--dim)}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
 .head,.stage h1,.side,.foot{position:absolute;z-index:2}
 .head{left:28px;right:28px;top:20px;display:flex;align-items:center;gap:30px}
-.logo{display:flex;align-items:center;gap:11px}.logo svg{width:24px;height:24px}.logo b{font:600 18px Disp,sans-serif;letter-spacing:.02em}
+.logo{display:flex;align-items:center;gap:11px}.logo img{width:34px;height:34px;border-radius:9px;display:block}.logo b{font:600 18px Disp,sans-serif;letter-spacing:.02em}
 .head nav{display:flex;gap:22px;color:var(--mid);margin-right:auto}.head nav a:hover{color:var(--ink)}
 .search,.live{background:#12132399;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:13px}
 .search{display:flex;align-items:center;gap:10px;width:270px;padding:0 14px;color:var(--dim)}.search:focus-within{border-color:#ffffff4d}
