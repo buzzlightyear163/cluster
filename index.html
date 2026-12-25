@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLUSTER · Every meta, one terminal</title>
+<meta name="description" content="CLUSTER groups new Solana coins into themes, finds the original and shows whether the theme is growing or cooling.">
+<meta name="theme-color" content="#08090D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230E1016'/%3E%3Cpath fill='%23DCE2F2' d='M5 5h4.6v4.6H5zM10.7 5h4.6v4.6h-4.6zM5 10.7h4.6v4.6H5zM5 16.4h4.6V21H5zM10.7 16.4h4.6V21h-4.6zM16.4 16.4H21V21h-4.6z'/%3E%3Cpath fill='%23FF6B35' d='M16.4 5H21v4.6h-4.6z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 16 16"><path fill="currentColor" d="M0 0h4.6v4.6H0zM5.7 0h4.6v4.6H5.7zM0 5.7h4.6v4.6H0zM0 11.4h4.6V16H0zM5.7 11.4h4.6V16H5.7zM11.4 11.4H16V16h-4.6z"/><path fill="#FF6B35" d="M11.4 0H16v4.6h-4.6z"/></symbol></svg>
+<header class="rail">
+  <a class="logo" href="/" aria-label="CLUSTER home"><svg><use href="#mark"/></svg><b>CLUSTER</b></a>
+  <nav>
+    <a href="#lead" class="on"><svg viewBox="0 0 20 20"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg>Themes</a>
+    <a href="#new"><svg viewBox="0 0 20 20"><path d="M11 2 4 11.5h5L8.5 18 16 8.5h-5z"/></svg>Copied now</a>
+    <a href="#all"><svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h9"/></svg>All</a>
+  </nav>
+  <div class="live" role="status"><i></i><span id="live">Loading</span></div>
+</header>
+<main>
+  <div class="top">
+    <h1>Every meta, <span>one terminal.</span></h1>
+    <label class="search"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="q" type="search" placeholder="Theme, coin or CA" autocomplete="off" aria-label="Search themes, coins or a contract address"></label>
+  </div>
+  <dl class="stats" id="stats"><div><dt>Themes right now</dt><dd>–</dd></div><div><dt>Coins grouped</dt><dd>–</dd></div><div><dt>Launched, last hour</dt><dd>–</dd></div><div><dt>Volume, last hour</dt><dd>–</dd></div></dl>
+  <div class="split">
+    <section class="panel lead" id="lead" aria-live="polite"><div class="sk"></div></section>
+    <section class="panel new" id="new"><header><h2>Copied right now</h2><small>New coins, last hour</small></header><ol id="newl"></ol></section>
+  </div>
+  <div class="bar" id="all"><h2>Today’s themes</h2>
+    <ul class="key"><li><i class="o"></i>Original</li><li><i class="m"></i>Migrated</li><li><i class="c"></i>On the curve</li></ul>
+    <div class="seg" role="group" aria-label="Filter"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="up">Growing</button><button aria-pressed="false" data-f="down">Cooling</button></div>
+  </div>
+  <section class="grid" id="grid"></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
