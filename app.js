@@ -6,7 +6,7 @@ function side() {
   $("#side").innerHTML = `${wash(o)}<div class="sb"><div class="who">${av(o)}<div><h2>${esc(t.label)}</h2>${trend(t)}</div></div>
   <dl class="big">${pair("Theme volume, 1h", usd(t.v1h))}${pair("Theme volume, 24h", usd(t.v24h))}${pair(t.sure ? "Original’s market cap" : "Likely original’s cap", usd(o.mcap))}${pair("Original’s holders", num(o.holders))}</dl>
   <a class="buy" href="${buy(o)}" target="_blank" rel="noopener">Buy the ${t.sure ? "original" : "likely original"}</a>
-  ${t.rival ? `<p class="note">Another ${esc(o.sym)} is about as big or bigger, so compare before you buy.</p>` : ""}
+  ${t.rival ? `<p class="note">Another ${esc(o.sym)} launched earlier or is about as big, so compare before you buy.</p>` : ""}
   <h3>${copies(t.count - 1)}<small>${t.migrated - (o.migrated ? 1 : 0)} migrated</small></h3>
   <ol class="cp">${t.coins.slice(1, 13).map(c => `<li><a href="${buy(c)}" target="_blank" rel="noopener">${av(c)}<span style="min-width:0"><b>${esc(c.name)}</b><small>${c.migrated ? "Migrated" : "On the curve"}, ${age(c.created)} old</small></span><span class="r">${usd(c.mcap)}<br><small>${num(c.holders)} ${c.holders === 1 ? "holder" : "holders"}</small></span></a></li>`).join("")}</ol><a class="more" href="${themeUrl(t)}">Open the theme</a></div>`;
 }
