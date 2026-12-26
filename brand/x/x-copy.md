@@ -12,13 +12,13 @@ Bild till launch: brand/CLUSTER-launch.png
 Every meta gets copied. CLUSTER finds the original. New Solana coins sorted into live themes, with the market cap, holders and age of each copy.
 ```
 
-## Bio, Överblick (164 tecken)
+## Bio, Överblick (155 tecken)
 
 ```text
 A live map of Solana metas.
 · Themes: new coins grouped by name, ticker and picture
-· The original: picked out from its copies
-· Heat: what is speeding up or fading
+· The original: found among its copies
+· Heat: what is rising or fading
 ```
 
 ## Launch (568 tecken)
