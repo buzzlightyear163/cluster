@@ -2,7 +2,7 @@
 
 Namn: CLUSTER ($CLUSTER)
 Handle: @ClusterTerminal
-Domän: clusterterminal.fun
+Domän: clusterterminal.xyz
 Plats: Solana
 Bild till launch: brand/CLUSTER-launch.png
 
@@ -28,7 +28,7 @@ You found the right meta. You bought copy number 23.
 
 $CLUSTER is a terminal that sorts new Solana coins into live themes. The original sits in the middle, its copies in a ring around it.
 
-Find the original: clusterterminal.fun
+Find the original: clusterterminal.xyz
 
 → The map: bigger cluster, more volume. Orange is heating up, blue is cooling
 → The original: picked on holders, launch time, volume, site and X
@@ -54,7 +54,7 @@ $CLUSTER groups lookalike Solana coins and shows you which one came out on top.
 
 CA: [CA]
 
-Open the map: clusterterminal.fun
+Open the map: clusterterminal.xyz
 ```
 
 ## Efter launch 2 (479 tecken)
@@ -68,7 +68,7 @@ Under the chart is the full table. Sort by holders and the lookalikes sink on th
 
 And when two coins are too close to call, it says "Likely original" and tells you which other one to compare.
 
-Try it on the biggest cluster on the map: clusterterminal.fun
+Try it on the biggest cluster on the map: clusterterminal.xyz
 ```
 
 ## Efter launch 3 (379 tecken)
