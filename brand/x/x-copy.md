@@ -21,7 +21,7 @@ A live map of Solana metas.
 · Heat: what is rising or fading
 ```
 
-## Launch (568 tecken)
+## Launch (572 tecken)
 
 ```text
 You found the right meta. You bought copy number 23.
@@ -31,7 +31,7 @@ $CLUSTER is a terminal that sorts new Solana coins into live themes. The origina
 Find the original: clusterterminal.xyz
 
 → The map: bigger cluster, more volume. Orange is heating up, blue is cooling
-→ The original: picked on holders, launch time, volume, site and X
+→ The original: picked on holders, launch time, market cap, site and X
 → The theme page: each copy with its market cap, holders, age and curve
 
 Already holding something? Paste the CA and see if you're in the middle or in the ring.
