@@ -42,7 +42,7 @@ Every meta, one terminal.
 ## Svar under launch (108 tecken)
 
 ```text
-CA: HjwThtPyh6q62XGizLrktSx6r8CihExHknZQT2MMpump
+CA: F7rqjJMKzvwCyYU4NJyAqdgTPUXjWdSE8nLGyB4W3533
 
 The only one. Anything else with this name is in the ring.
 ```
@@ -52,7 +52,7 @@ The only one. Anything else with this name is in the ring.
 ```text
 $CLUSTER groups lookalike Solana coins and shows you which one came out on top.
 
-CA: HjwThtPyh6q62XGizLrktSx6r8CihExHknZQT2MMpump
+CA: F7rqjJMKzvwCyYU4NJyAqdgTPUXjWdSE8nLGyB4W3533
 
 Open the map: clusterterminal.xyz
 ```
